@@ -52,7 +52,7 @@ AgentPulse finds these window-less agents from their processes and each tool's l
 | | |
 | --- | --- |
 | Running agents | Claude Code, Codex, OpenCode, DSH (DeepSeek Harness), Antigravity (`agy` CLI and app) |
-| Usage | Claude (subscription), Codex / ChatGPT, OpenCode Go |
+| Usage | Claude (subscription), Codex / ChatGPT, OpenCode Go, Antigravity (agy) |
 
 ### Requirements
 
@@ -100,6 +100,7 @@ All figures show **how much is used** (ChatGPT and others show what is *left*, s
 | Claude | `GET https://api.anthropic.com/api/oauth/usage` (what Claude Code shows) | Claude Code's OAuth token (`~/.claude/.credentials.json`, else the macOS keychain) |
 | Codex / GPT | `GET https://chatgpt.com/backend-api/wham/usage` (what Codex `/status` shows) | the token in `~/.codex/auth.json` |
 | OpenCode Go | the local opencode service's `/api/experimental/usage/limits` | `~/.config/opencode/service.json` |
+| Antigravity (agy) | `agy usage --json` (what the CLI's own `usage` command shows): a 5-hour and a weekly limit for Gemini and for Claude/GPT models | agy's own sign-in |
 
 - For exact OpenCode Go figures, sign opencode in to OpenCode Console (`opencode auth login opencode`);
   otherwise AgentPulse estimates them from the local database.
@@ -108,6 +109,7 @@ All figures show **how much is used** (ChatGPT and others show what is *left*, s
 - The Claude API rate-limits quickly, so it is asked at most every 2 minutes, backing off up to 30 minutes
   (showing the last figures meanwhile).
 - When an API cannot be reached, Codex falls back to its session logs and OpenCode Go to the estimate, and says so.
+- Antigravity is asked at most every 2 minutes (each call starts the CLI), and its card only appears when `agy` is installed.
 
 **Note**: these are internal, undocumented APIs of each tool. They can change without notice; if one breaks,
 only that card shows an error.
@@ -184,7 +186,7 @@ AgentPulse は、ウィンドウを持たないこうしたエージェントも
 | 種類 | 対象 |
 | --- | --- |
 | 実行中のエージェント | Claude Code、Codex、OpenCode、DSH (DeepSeek Harness)、Antigravity（`agy` CLI とアプリ） |
-| 使用量 | Claude（サブスクリプション）、Codex / ChatGPT、OpenCode Go |
+| 使用量 | Claude（サブスクリプション）、Codex / ChatGPT、OpenCode Go、Antigravity（agy） |
 
 ### 動作環境
 
@@ -239,6 +241,7 @@ xattr -dr com.apple.quarantine /Applications/AgentPulse.app
 | Claude | `GET https://api.anthropic.com/api/oauth/usage`（Claude Code の使用量表示と同じ） | Claude Code の OAuth トークン（`~/.claude/.credentials.json`、なければ macOS のキーチェーン） |
 | Codex / GPT | `GET https://chatgpt.com/backend-api/wham/usage`（Codex の `/status` と同じ） | `~/.codex/auth.json` のトークン |
 | OpenCode Go | opencode の常駐サービスの `/api/experimental/usage/limits` | `~/.config/opencode/service.json` |
+| Antigravity（agy） | `agy usage --json`（CLI の `usage` コマンドと同じ）。Gemini と Claude/GPT のモデルごとに、5時間と週の枠 | agy 自身のログイン |
 
 - OpenCode Go の正確な値を出すには、opencode を OpenCode Console にサインインしておく必要があります
   （`opencode auth login opencode`）。未サインインのときは、ローカル DB の記録から推定した値を表示します。
@@ -247,6 +250,7 @@ xattr -dr com.apple.quarantine /Applications/AgentPulse.app
 - Claude の API は短時間に何度も呼ぶと制限されるため、問い合わせは 2 分に 1 回までにしています。
   制限を受けたときは最大 30 分まで間隔を空け、その間は前回の値を表示します。
 - API が使えないときは、Codex はセッションログ、OpenCode Go はローカル DB の推定に切り替え、その旨を表示します。
+- Antigravity は CLI を起動して問い合わせるため、2 分に 1 回までにしています。`agy` が入っていないときは、カード自体を表示しません。
 
 **注意**: いずれも各ツールが内部で使っている非公開の API です。予告なく仕様が変わり、
 取得できなくなる可能性があります。その場合も、そのカードにエラーが出るだけで、ほかの表示は動き続けます。

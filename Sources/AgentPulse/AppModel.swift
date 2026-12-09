@@ -144,7 +144,9 @@ final class AppModel: ObservableObject {
             async let claude: ProviderUsage = claudeDue ? await ClaudeUsage.fetch() : heldClaude
             async let codex = CodexUsage.fetch()
             async let opencode = OpenCodeGoUsage.fetch(limits: current.openCodeLimits)
-            return [await claude, await codex, await opencode]
+            async let antigravity = AntigravityUsage.fetch()
+            // Antigravity's card is left out when agy is not installed.
+            return [await claude, await codex, await opencode] + [await antigravity].compactMap { $0 }
         }.value
 
         // A failed refresh keeps the last good numbers instead of blanking the card.

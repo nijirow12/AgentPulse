@@ -8,6 +8,7 @@ public enum SettingsKey {
     public static let showClaude = "provider.show.claude"
     public static let showCodex = "provider.show.codex"
     public static let showOpenCodeGo = "provider.show.opencodeGo"
+    public static let showAntigravity = "provider.show.antigravity"
     public static let activityWindowMinutes = "activity.windowMinutes"
     /// "regular" or "clear" Liquid Glass.
     public static let glassStyle = "appearance.glassStyle"
@@ -25,6 +26,7 @@ public enum SettingsKey {
         case .claude: showClaude
         case .codex: showCodex
         case .opencodeGo: showOpenCodeGo
+        case .antigravity: showAntigravity
         }
     }
 
@@ -37,6 +39,7 @@ public enum SettingsKey {
             showClaude: true,
             showCodex: true,
             showOpenCodeGo: true,
+            showAntigravity: true,
             activityWindowMinutes: 10.0,
             glassStyle: "clear",
             glassDensity: 0.0,

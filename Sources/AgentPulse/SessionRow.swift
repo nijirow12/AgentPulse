@@ -8,6 +8,8 @@ struct SessionRow: View {
 
     private var statusColor: Color {
         if session.isProcessOnly { return session.isIdleProcess ? .gray : .green }
+        // The tool itself says it is running, however long since its log last moved.
+        if session.isWorking(), session.reportsRunning { return .green }
         let age = Date().timeIntervalSince(session.lastUpdate)
         if age <= 30 { return .green }
         if age <= 300 { return .yellow }

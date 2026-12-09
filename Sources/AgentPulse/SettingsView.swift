@@ -11,6 +11,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.showClaude) private var showClaude = true
     @AppStorage(SettingsKey.showCodex) private var showCodex = true
     @AppStorage(SettingsKey.showOpenCodeGo) private var showOpenCodeGo = true
+    @AppStorage(SettingsKey.showAntigravity) private var showAntigravity = true
 
     @AppStorage(SettingsKey.activityWindowMinutes) private var windowMinutes: Double = 10
 
@@ -76,6 +77,7 @@ struct SettingsView: View {
                 Toggle("Claude", isOn: $showClaude)
                 Toggle("Codex (GPT)", isOn: $showCodex)
                 Toggle("OpenCode Go", isOn: $showOpenCodeGo)
+                Toggle("Antigravity (agy)", isOn: $showAntigravity)
             }
 
             Section("Activity") {
@@ -105,6 +107,7 @@ struct SettingsView: View {
         .onChange(of: showClaude) { model.reloadPreferences() }
         .onChange(of: showCodex) { model.reloadPreferences() }
         .onChange(of: showOpenCodeGo) { model.reloadPreferences() }
+        .onChange(of: showAntigravity) { model.reloadPreferences() }
     }
 
     private func percentSlider(_ title: String, value: Binding<Double>, in range: ClosedRange<Double>) -> some View {

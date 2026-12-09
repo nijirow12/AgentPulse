@@ -35,6 +35,7 @@ public enum ProviderKind: String, Sendable, CaseIterable, Identifiable {
     case claude
     case codex
     case opencodeGo
+    case antigravity
 
     public var id: String { rawValue }
 
@@ -43,6 +44,7 @@ public enum ProviderKind: String, Sendable, CaseIterable, Identifiable {
         case .claude: "Claude"
         case .codex: "Codex (GPT)"
         case .opencodeGo: "OpenCode Go"
+        case .antigravity: "Antigravity (agy)"
         }
     }
 }
