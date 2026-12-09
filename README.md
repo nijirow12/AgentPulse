@@ -30,7 +30,7 @@ including the ones you cannot see — and how much of your **Claude / Codex / Op
 
 AI agents do a lot of work outside the terminal in front of you:
 
-- **Headless runs** started by harnesses or scripts (DSH calling opencode, `opencode run`, `codex exec`, …)
+- **Headless runs** started by harnesses or scripts (DSH calling opencode, `opencode run`, `codex exec`, `agy -p`, …)
 - **IDE extensions** (Claude Code and Codex in Cursor / VS Code)
 - Agents built into **desktop apps** (the Claude app, Codex in the ChatGPT app)
 - Sessions left running in another window or on another desktop
@@ -51,7 +51,7 @@ AgentPulse finds these window-less agents from their processes and each tool's l
 
 | | |
 | --- | --- |
-| Running agents | Claude Code, Codex, OpenCode, DSH (DeepSeek Harness) |
+| Running agents | Claude Code, Codex, OpenCode, DSH (DeepSeek Harness), Antigravity (`agy` CLI and app) |
 | Usage | Claude (subscription), Codex / ChatGPT, OpenCode Go |
 
 ### Requirements
@@ -160,7 +160,7 @@ build/AgentPulse.app/Contents/MacOS/AgentPulse --demo-gif docs/tear-off.gif
 
 AI エージェントは、目の前のターミナル以外でもたくさん動いています。
 
-- ハーネスやスクリプトから呼ばれた **headless 実行**（DSH が opencode を呼ぶ、`opencode run`、`codex exec` など）
+- ハーネスやスクリプトから呼ばれた **headless 実行**（DSH が opencode を呼ぶ、`opencode run`、`codex exec`、`agy -p` など）
 - **IDE の拡張機能**（Cursor / VS Code の Claude Code・Codex）
 - **デスクトップアプリ**に組み込まれたエージェント（Claude アプリ、ChatGPT アプリの Codex）
 - 別のウィンドウや別のデスクトップで動かしたまま忘れているセッション
@@ -183,7 +183,7 @@ AgentPulse は、ウィンドウを持たないこうしたエージェントも
 
 | 種類 | 対象 |
 | --- | --- |
-| 実行中のエージェント | Claude Code、Codex、OpenCode、DSH (DeepSeek Harness) |
+| 実行中のエージェント | Claude Code、Codex、OpenCode、DSH (DeepSeek Harness)、Antigravity（`agy` CLI とアプリ） |
 | 使用量 | Claude（サブスクリプション）、Codex / ChatGPT、OpenCode Go |
 
 ### 動作環境
@@ -268,6 +268,7 @@ xattr -dr com.apple.quarantine /Applications/AgentPulse.app
 | Codex | `~/.codex/sessions/**/rollout-*.jsonl` の末尾 |
 | OpenCode | `~/.local/share/opencode/opencode.db`（読み取り専用） |
 | DSH | `~/.dsh/sessions/**/session.v4.jsonl.zstd`（`zstd` が必要） |
+| Antigravity（`agy` / アプリ） | `~/.gemini/antigravity/conversation_summaries.db`（読み取り専用）。Antigravity 自身が「実行中」と記録している会話は、静かな間も実行中として扱います |
 
 あわせて `ps` と `lsof` でプロセスを検出し、ログと作業フォルダで紐づけます。
 

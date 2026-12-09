@@ -53,13 +53,14 @@ public enum ProcessScanner {
         case "claude": return .claude
         case "codex": return .codex
         case "opencode": return .opencode
+        case "agy": return .antigravity
         default: return nil
         }
     }
 
-    /// `claude`, `claude-code`, `claude.exe`, `codex`, `opencode` as a whole path component.
+    /// `claude`, `claude-code`, `claude.exe`, `codex`, `opencode`, `agy` as a whole path component.
     nonisolated(unsafe) private static let agentBinary =
-        /(?:^|\/)(claude|codex|opencode)(?:-[a-z]+)?(?:\.exe)?(?:\s|$)/
+        /(?:^|\/)(claude|codex|opencode|agy)(?:-[a-z]+)?(?:\.exe)?(?:\s|$)/
 
     /// Wrappers and long-lived helpers that mention an agent binary but never run an agent turn
     /// themselves (Claude.app's `disclaimer` wrapper, the browser bridge, opencode's background service).

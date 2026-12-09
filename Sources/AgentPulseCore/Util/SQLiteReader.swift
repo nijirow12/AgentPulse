@@ -42,16 +42,36 @@ public typealias SQLiteRow = [String: SQLiteValue]
 /// Thin read-only wrapper around the system SQLite. Never writes.
 public final class SQLiteReader: @unchecked Sendable {
     private var db: OpaquePointer?
+    private let path: String
+    private var isImmutable = false
 
     public init?(path: String) {
+        self.path = path
+        guard let handle = Self.open(path, flags: SQLITE_OPEN_READONLY) else { return nil }
+        db = handle
+    }
+
+    private static func open(_ name: String, flags: Int32) -> OpaquePointer? {
         var handle: OpaquePointer?
-        let flags = SQLITE_OPEN_READONLY
-        guard sqlite3_open_v2(path, &handle, flags, nil) == SQLITE_OK, let handle else {
+        guard sqlite3_open_v2(name, &handle, flags, nil) == SQLITE_OK, let handle else {
             if let handle { sqlite3_close(handle) }
             return nil
         }
-        db = handle
         sqlite3_busy_timeout(handle, 1000)
+        return handle
+    }
+
+    /// A WAL database whose owner has closed it (its -wal and -shm files gone) cannot be read
+    /// read-only, since that needs a -shm file. With no -wal left the file is all there is, so
+    /// read it as immutable instead (still read-only).
+    private func reopenImmutableIfClosed() -> Bool {
+        guard !isImmutable, !FileManager.default.fileExists(atPath: path + "-wal") else { return false }
+        let uri = URL(fileURLWithPath: path).absoluteString + "?immutable=1"
+        guard let handle = Self.open(uri, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_URI) else { return false }
+        if let db { sqlite3_close(db) }
+        db = handle
+        isImmutable = true
+        return true
     }
 
     deinit {
@@ -61,6 +81,11 @@ public final class SQLiteReader: @unchecked Sendable {
     /// Runs a query and returns the rows as dictionaries keyed by column name.
     /// Returns `nil` when the statement cannot be prepared or stepped.
     public func query(_ sql: String, _ bindings: [SQLiteValue] = []) -> [SQLiteRow]? {
+        if let rows = run(sql, bindings) { return rows }
+        return reopenImmutableIfClosed() ? run(sql, bindings) : nil
+    }
+
+    private func run(_ sql: String, _ bindings: [SQLiteValue]) -> [SQLiteRow]? {
         guard let db else { return nil }
         var statement: OpaquePointer?
         guard sqlite3_prepare_v2(db, sql, -1, &statement, nil) == SQLITE_OK, let statement else {

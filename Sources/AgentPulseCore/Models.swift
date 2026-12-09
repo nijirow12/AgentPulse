@@ -82,6 +82,7 @@ public enum AgentTool: String, Sendable, CaseIterable, Identifiable {
     case codex
     case opencode
     case dsh
+    case antigravity
 
     public var id: String { rawValue }
 
@@ -91,6 +92,7 @@ public enum AgentTool: String, Sendable, CaseIterable, Identifiable {
         case .codex: "Codex"
         case .opencode: "OpenCode"
         case .dsh: "DSH"
+        case .antigravity: "agy"
         }
     }
 }
@@ -105,6 +107,8 @@ public struct AgentSession: Identifiable, Sendable {
     public var cpu: Double?
     /// A live process with no session log to describe what it is doing.
     public var isProcessOnly: Bool
+    /// The tool itself records that this session is running (Antigravity does).
+    public var reportsRunning: Bool
 
     public init(
         id: String,
@@ -114,7 +118,8 @@ public struct AgentSession: Identifiable, Sendable {
         summary: String,
         pid: Int32? = nil,
         cpu: Double? = nil,
-        isProcessOnly: Bool = false
+        isProcessOnly: Bool = false,
+        reportsRunning: Bool = false
     ) {
         self.id = id
         self.tool = tool
@@ -124,6 +129,7 @@ public struct AgentSession: Identifiable, Sendable {
         self.pid = pid
         self.cpu = cpu
         self.isProcessOnly = isProcessOnly
+        self.reportsRunning = reportsRunning
     }
 
     /// Last path component of the working directory.
@@ -147,6 +153,8 @@ public struct AgentSession: Identifiable, Sendable {
         if isProcessOnly { return false }
         let age = now.timeIntervalSince(lastUpdate)
         if age <= 30 { return true }
+        // The tool says it is running (a long command, an approval prompt), within an hour.
+        if reportsRunning, age <= 3_600 { return true }
         return pid != nil && (cpu ?? 0) >= 1 && age <= 600
     }
 }

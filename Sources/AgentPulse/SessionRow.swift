@@ -91,6 +91,7 @@ extension AgentTool {
         case .codex: .teal
         case .opencode: .indigo
         case .dsh: .purple
+        case .antigravity: .blue
         }
     }
 }

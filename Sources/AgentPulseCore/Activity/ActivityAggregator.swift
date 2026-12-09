@@ -10,6 +10,7 @@ public enum ActivityAggregator {
             + CodexActivity.collect(within: window, now: now)
             + OpenCodeActivity.collect(within: window, now: now)
             + DSHActivity.collect(within: window, now: now)
+            + AntigravityActivity.collect(within: window, now: now)
 
         return merge(sessions: sessions, processes: processes, within: window, now: now)
     }
@@ -56,7 +57,7 @@ public enum ActivityAggregator {
 
         // Sessions with a log first (newest first), then the bare processes.
         return merged
-            .filter { now.timeIntervalSince($0.lastUpdate) <= window }
+            .filter { now.timeIntervalSince($0.lastUpdate) <= window || $0.reportsRunning }
             .sorted { lhs, rhs in
                 if lhs.isProcessOnly != rhs.isProcessOnly { return !lhs.isProcessOnly }
                 if lhs.isProcessOnly { return (lhs.cpu ?? 0) > (rhs.cpu ?? 0) }
